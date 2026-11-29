@@ -3,184 +3,188 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>椰果工具箱 · 静态演示</title>
+    <title>椰果工具箱</title>
     <style>
       :root {
-        --ink: #111;
-        --paper: #fff;
-        --muted: #888;
-        --line: #e6e6e6;
-        --soft: #f5f5f5;
-        --radius-pill: 999px;
-        --radius-card: 28px;
+        --ink: #111; --paper: #fff; --muted: #888; --line: #e6e6e6;
+        --soft: #f4f4f4; --pill: 999px; --card: 26px;
       }
       * { box-sizing: border-box; }
       html, body { margin: 0; height: 100%; }
       body {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-        color: var(--ink);
-        background: var(--paper);
-        font-size: 14px;
+        color: var(--ink); background: var(--paper); font-size: 13px; line-height: 1.5;
       }
-      .nowrap { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      /* 严格单行：所有交互元素与标签 */
+      button, .entry, .seg button, .chip, .pill, .tag, .nav-item, .proj-name,
+      .kv span, .tl-bar, .tl-mult, .tl-time, .table th, .table td, .entity-item, .quick-row span {
+        white-space: nowrap; flex-shrink: 0;
+      }
       button { font: inherit; cursor: pointer; }
-      .icon-btn {
-        width: 34px; height: 34px; border: 0; border-radius: 50%;
-        background: var(--soft); color: var(--ink); display: inline-flex;
-        align-items: center; justify-content: center; padding: 0; flex: none;
-      }
-      .icon-btn:hover { background: #e8e8e8; }
-      .icon-btn svg { width: 16px; height: 16px; }
-      .pill { border-radius: var(--radius-pill); }
-      .card { border-radius: var(--radius-card); border: 1px solid var(--line); background: var(--paper); }
+      .ell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
       .app { display: flex; min-height: 100vh; }
 
-      /* 侧边栏：承载速查，不用于切换工程 */
+      /* 侧边栏 */
       .side {
-        width: 232px; flex: none; border-right: 1px solid var(--line);
-        padding: 20px 16px; display: flex; flex-direction: column; gap: 18px;
+        width: 224px; flex: none; border-right: 1px solid var(--line);
+        padding: 20px 14px; display: flex; flex-direction: column; gap: 20px;
         position: sticky; top: 0; height: 100vh; overflow: auto;
       }
       .brand { display: flex; align-items: center; gap: 10px; }
-      .brand-mark { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 700; }
+      .mark { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; }
       .brand-name { font-weight: 700; font-size: 15px; }
-      .side-group { display: flex; flex-direction: column; gap: 6px; }
-      .side-title { font-size: 11px; color: var(--muted); letter-spacing: .08em; }
+      .group { display: flex; flex-direction: column; gap: 4px; }
+      .gtitle { font-size: 10px; color: var(--muted); letter-spacing: .1em; padding: 0 10px; }
       .nav-item {
         border: 0; background: transparent; text-align: left; padding: 9px 12px;
-        border-radius: var(--radius-pill); width: 100%; display: flex; align-items: center; gap: 9px;
+        border-radius: var(--pill); width: 100%; display: flex; align-items: center; gap: 9px;
       }
       .nav-item:hover { background: var(--soft); }
       .nav-item.active { background: var(--ink); color: #fff; }
-      .nav-item .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .5; }
-      .quick-card { padding: 14px; border-radius: 18px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
-      .quick-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
-      .quick-row span:first-child { color: var(--muted); }
+      .nav-item .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .5; flex: none; }
+      .qcard { padding: 13px; border-radius: 16px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 7px; }
+      .qrow { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; }
+      .qrow span:first-child { color: var(--muted); }
+      .qrow span:last-child { overflow: hidden; text-overflow: ellipsis; }
 
       /* 主区 */
-      .main { flex: 1; min-width: 0; padding: 24px 28px 60px; }
+      .main { flex: 1; min-width: 0; padding: 22px 26px 50px; }
       .page { display: none; }
       .page.active { display: block; }
-      .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-      .head h1 { font-size: 22px; margin: 0; font-weight: 700; }
-      .head .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
-      .row { display: flex; gap: 12px; align-items: center; }
-      .seg { display: inline-flex; background: var(--soft); border-radius: var(--radius-pill); padding: 3px; gap: 2px; }
-      .seg button { border: 0; background: transparent; padding: 7px 14px; border-radius: var(--radius-pill); font-size: 13px; }
+      .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+      .head .htext { min-width: 0; overflow: hidden; }
+      .head h1 { font-size: 20px; margin: 0; font-weight: 700; }
+      .head .sub { color: var(--muted); font-size: 11px; margin-top: 2px; }
+      .head .tools { display: flex; align-items: center; gap: 10px; flex: none; }
+      .row { display: flex; gap: 10px; align-items: center; }
+      .seg { display: inline-flex; background: var(--soft); border-radius: var(--pill); padding: 3px; gap: 2px; flex-wrap: nowrap; flex: none; }
+      .seg button { border: 0; background: transparent; padding: 7px 15px; border-radius: var(--pill); font-size: 13px; }
       .seg button.active { background: var(--ink); color: #fff; }
-
-      /* 首页入口 */
-      .hero { padding: 32px; border-radius: var(--radius-card); border: 1px solid var(--line); text-align: center; margin-bottom: 22px; }
-      .hero h2 { font-size: 26px; margin: 0 0 6px; }
-      .hero p { color: var(--muted); margin: 0 0 20px; }
-      .entries { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-      .entry {
-        border: 1px solid var(--line); border-radius: var(--radius-pill); background: #fff;
-        padding: 12px 22px; display: flex; align-items: center; gap: 9px; font-weight: 600;
-        white-space: nowrap; flex: none;
+      .icon-btn {
+        width: 34px; height: 34px; border: 0; border-radius: 50%;
+        background: var(--soft); display: inline-flex; align-items: center; justify-content: center;
+        padding: 0; flex: none; font-size: 18px; line-height: 1;
       }
-      .entry svg { width: 16px; height: 16px; flex: none; }
+      .icon-btn:hover { background: #e8e8e8; }
+      .card { border-radius: var(--card); border: 1px solid var(--line); background: var(--paper); }
+      .pill { border: 1px solid var(--line); background: #fff; padding: 8px 16px; border-radius: var(--pill); }
+      .pill:hover { background: var(--soft); }
+
+      /* 首页 */
+      .hero { padding: 30px; text-align: center; margin-bottom: 20px; }
+      .hero h2 { font-size: 25px; margin: 0 0 5px; }
+      .hero p { color: var(--muted); margin: 0; }
+      .entries { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+      .entry {
+        border: 1px solid var(--line); border-radius: var(--pill); background: #fff;
+        padding: 11px 20px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600;
+      }
+      .entry svg { width: 15px; height: 15px; flex: none; }
       .entry.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
       .entry:hover { transform: translateY(-1px); }
-
-      .section-title { font-size: 12px; color: var(--muted); margin: 22px 0 10px; letter-spacing: .05em; }
+      .stitle { font-size: 11px; color: var(--muted); margin: 4px 0 10px; letter-spacing: .05em; }
       .grid { display: grid; gap: 12px; }
-      .grid-3 { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
-      .grid-2 { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
-      .proj { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-      .proj-top { display: flex; align-items: center; justify-content: space-between; }
-      .proj-name { font-weight: 700; }
-      .proj-meta { font-size: 12px; color: var(--muted); display: flex; gap: 12px; }
-      .tag { font-size: 11px; padding: 3px 10px; border-radius: var(--radius-pill); background: var(--soft); }
+      .g3 { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+      .proj { padding: 15px 16px; display: flex; flex-direction: column; gap: 10px; }
+      .ptop { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .pname { font-weight: 700; }
+      .members { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .tag { font-size: 10px; padding: 3px 10px; border-radius: var(--pill); background: var(--soft); }
 
       /* 工作台 */
-      .board { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 14px; }
-      .panel { padding: 16px; border-radius: 20px; border: 1px solid var(--line); }
-      .panel h3 { margin: 0 0 12px; font-size: 14px; }
-      .timeline { display: flex; flex-direction: column; gap: 6px; }
-      .tl-row { display: grid; grid-template-columns: 60px minmax(0,1fr) 78px; gap: 8px; align-items: center; }
-      .tl-time { font-size: 12px; color: var(--muted); }
-      .tl-bar { height: 30px; background: var(--soft); border-radius: var(--radius-pill); display: flex; align-items: center; padding: 0 12px; font-size: 12px; }
+      .board { display: grid; grid-template-columns: minmax(0,1fr) 292px; gap: 14px; }
+      .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+      .panel { padding: 15px 16px; border-radius: 18px; border: 1px solid var(--line); min-width: 0; }
+      .panel h3 { margin: 0 0 12px; font-size: 13px; }
+      .tl { display: flex; flex-direction: column; gap: 5px; }
+      .tl-row { display: grid; grid-template-columns: 46px minmax(0,1fr) 96px; gap: 8px; align-items: center; }
+      .tl-time { font-size: 10px; color: var(--muted); }
+      .tl-bar { height: 28px; border-radius: var(--pill); display: flex; align-items: center; padding: 0 11px; font-size: 11px; overflow: hidden; text-overflow: ellipsis; background: var(--soft); }
       .tl-bar.dmg { background: var(--ink); color: #fff; }
-      .tl-bar.buff { background: #ededed; color: #333; }
-      .tl-mult { font-size: 12px; text-align: right; }
-      .table { width: 100%; border-collapse: collapse; font-size: 12px; }
-      .table th, .table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+      .tl-mult { font-size: 11px; text-align: right; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; }
+      .table { width: 100%; border-collapse: collapse; font-size: 11px; table-layout: fixed; }
+      .table th, .table td { text-align: left; padding: 7px 5px; border-bottom: 1px solid var(--line); overflow: hidden; text-overflow: ellipsis; }
       .table th { color: var(--muted); font-weight: 500; }
       .table td.num { text-align: right; font-variant-numeric: tabular-nums; }
-      .buff-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-      .chip { border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 5px 10px; font-size: 12px; display: inline-flex; gap: 6px; align-items: center; }
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .chip { border: 1px solid var(--line); border-radius: var(--pill); padding: 5px 10px; font-size: 11px; display: inline-flex; gap: 6px; align-items: center; }
       .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
-
-      /* 图鉴：左 markdown 右预览 */
-      .codex { display: grid; grid-template-columns: 220px minmax(280px,1fr) minmax(280px,1fr); gap: 14px; }
-      .entity-list { padding: 12px; border-radius: 20px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
-      .entity-item { border: 0; background: transparent; text-align: left; padding: 9px 12px; border-radius: var(--radius-pill); display: flex; justify-content: space-between; align-items: center; }
-      .entity-item:hover { background: var(--soft); }
-      .entity-item.active { background: var(--ink); color: #fff; }
-      .entity-item small { opacity: .6; font-size: 11px; }
-      .md { padding: 18px; border-radius: 20px; border: 1px solid var(--line); line-height: 1.7; font-size: 13px; }
-      .md h4 { margin: 0 0 10px; font-size: 15px; }
-      .md p { margin: 8px 0; }
-      .md .frag { background: #fff6c8; border-radius: 4px; padding: 1px 3px; cursor: text; }
-      .md .frag.bound { background: #d8f0d8; }
-      .preview { padding: 18px; border-radius: 20px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
-      .pv-block { border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
-      .pv-block h4 { margin: 0 0 10px; font-size: 13px; display: flex; justify-content: space-between; }
-      .kv { display: flex; justify-content: space-between; font-size: 12px; padding: 4px 0; }
+      .kv { display: flex; justify-content: space-between; font-size: 11px; padding: 5px 0; gap: 8px; }
       .kv span:first-child { color: var(--muted); }
+      .kv span:last-child { overflow: hidden; text-overflow: ellipsis; }
+      .teambar { display: flex; gap: 8px; margin-bottom: 14px; }
+      .tcard { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+      .tcard .r { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .tcard .r.big { font-weight: 700; font-size: 13px; }
+      .tcard .r.sm { font-size: 10px; color: var(--muted); }
+
+      /* 图鉴 */
+      .codex { display: grid; grid-template-columns: 190px minmax(260px,1fr) minmax(270px,1fr); gap: 14px; }
+      .elist { padding: 10px; border-radius: 18px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; max-height: 70vh; overflow: auto; }
+      .eitem { border: 0; background: transparent; text-align: left; padding: 8px 11px; border-radius: var(--pill); display: flex; justify-content: space-between; align-items: center; width: 100%; }
+      .eitem:hover { background: var(--soft); }
+      .eitem.active { background: var(--ink); color: #fff; }
+      .eitem small { opacity: .55; font-size: 10px; }
+      .egroup { font-size: 10px; color: var(--muted); padding: 8px 11px 3px; }
+      .md { padding: 16px 18px; border-radius: 18px; border: 1px solid var(--line); font-size: 12px; max-height: 70vh; overflow: auto; }
+      .md h4 { margin: 0 0 4px; font-size: 15px; }
+      .md .id { font-size: 10px; color: var(--muted); margin-bottom: 12px; }
+      .md h5 { margin: 14px 0 4px; font-size: 12px; }
+      .md p { margin: 3px 0; }
+      .frag { background: #fdf1b8; border-radius: 3px; padding: 0 2px; cursor: text; }
+      .frag.bound { background: #d8f0d8; }
+      .pv { padding: 16px 18px; border-radius: 18px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; max-height: 70vh; overflow: auto; }
+      .pv-block { border: 1px solid var(--line); border-radius: 13px; padding: 11px; }
+      .pv-block h4 { margin: 0 0 8px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
 
       /* 工坊 */
-      .workshop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 12px; }
-      .pipeline-step { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
-      .pipeline-step:last-child { border-bottom: 0; }
-      .step-idx { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 11px; flex: none; }
+      .wgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px,1fr)); gap: 12px; }
+      .wcard { padding: 16px; border-radius: 18px; }
+      .wcard h3 { margin: 0 0 12px; font-size: 13px; }
+      .pstep { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+      .pstep:last-child { border-bottom: 0; }
+      .idx { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 10px; flex: none; }
       .arrow { color: var(--muted); }
-      .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; background: var(--soft); padding: 2px 5px; border-radius: 4px; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; background: var(--soft); padding: 2px 5px; border-radius: 4px; }
 
-      .foot-note { color: var(--muted); font-size: 11px; margin-top: 26px; border-top: 1px solid var(--line); padding-top: 12px; }
-      @media (max-width: 860px) {
+      @media (max-width: 900px) {
         .app { flex-direction: column; }
-        .side { width: 100%; height: auto; position: static; border-right: 0; border-bottom: 1px solid var(--line); }
-        .side .quick-card { display: none; }
-        .board { grid-template-columns: 1fr; }
-        .codex { grid-template-columns: 1fr; }
-        .main { padding: 18px 16px 50px; min-width: 0; overflow-x: hidden; }
-        .hero { padding: 24px 16px; }
-        .entries { flex-wrap: wrap; }
-        .entry { padding: 10px 16px; }
+        .side { width: 100%; height: auto; position: static; border-right: 0; border-bottom: 1px solid var(--line); gap: 12px; }
+        .side .qcard { display: none; }
+        .side .group { flex-direction: row; flex-wrap: wrap; }
+        .side .nav-item { width: auto; }
+        .nav-item .dot { display: none; }
+        .board, .codex { grid-template-columns: 1fr; }
+        .main { padding: 18px 14px 40px; }
+        .hero { padding: 22px 14px; }
+        .head { align-items: flex-start; flex-wrap: wrap; }
       }
     </style>
   </head>
   <body>
     <div class="app">
-      <!-- 侧边栏：速查，不用于切换工程 -->
       <aside class="side">
-        <div class="brand">
-          <div class="brand-mark">椰</div>
-          <div class="brand-name nowrap">椰果工具箱</div>
-        </div>
-        <div class="side-group" id="nav">
-          <div class="side-title">工作区</div>
+        <div class="brand"><div class="mark">椰</div><div class="brand-name">椰果工具箱</div></div>
+        <div class="group" id="nav">
+          <div class="gtitle">工作区</div>
           <button class="nav-item active" data-page="home"><span class="dot"></span>首页</button>
           <button class="nav-item" data-page="workbench"><span class="dot"></span>工作台</button>
           <button class="nav-item" data-page="codex"><span class="dot"></span>实体图鉴</button>
           <button class="nav-item" data-page="workshop"><span class="dot"></span>椰果工坊</button>
         </div>
-        <div class="side-group">
-          <div class="side-title">速查</div>
-          <div class="quick-card">
-            <div class="quick-row"><span>当前工程</span><span class="nowrap">秧秧 · 导电</span></div>
-            <div class="quick-row"><span>实体</span><span>6 已引用</span></div>
-            <div class="quick-row"><span>伤害条目</span><span>12</span></div>
-            <div class="quick-row"><span>生效 Buff</span><span>9</span></div>
-            <div class="quick-row"><span>倍率链</span><span>v3.7</span></div>
+        <div class="group">
+          <div class="gtitle">速查</div>
+          <div class="qcard">
+            <div class="qrow"><span>当前工程</span><span>长船露</span></div>
+            <div class="qrow"><span>生效 Buff</span><span id="q-buff"></span></div>
+            <div class="qrow"><span>伤害条目</span><span id="q-dmg"></span></div>
+            <div class="qrow"><span>倍率链</span><span>v3.7</span></div>
           </div>
-          <div class="quick-card">
-            <div class="side-title">乘区顺序</div>
-            <div class="quick-row"><span>加深 → 增伤 → 易伤</span></div>
-            <div class="quick-row"><span>免伤 → 防御 → 集谐</span></div>
-            <div class="quick-row"><span>终伤 → 特殊 → 双暴</span></div>
+          <div class="qcard">
+            <div class="gtitle" style="padding:0 0 4px">乘区顺序</div>
+            <div class="qrow"><span>加深 → 增伤 → 易伤</span></div>
+            <div class="qrow"><span>免伤 → 防御 → 集谐</span></div>
+            <div class="qrow"><span>终伤 → 特殊 → 双暴</span></div>
           </div>
         </div>
       </aside>
@@ -188,90 +192,51 @@
       <main class="main">
         <!-- 首页 -->
         <section class="page active" id="page-home">
-          <div class="hero">
+          <div class="hero card">
             <h2>椰果工具箱</h2>
             <p>一切皆配置的鸣潮拉表工具</p>
             <div class="entries">
               <button class="entry primary" data-go="workbench">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>新建工程</button>
               <button class="entry">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>导入</button>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>导入工程</button>
               <button class="entry" data-go="workshop">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>从工坊下载</button>
             </div>
           </div>
-          <div class="section-title">历史工程</div>
-          <div class="grid grid-3">
-            <div class="card proj">
-              <div class="proj-top"><span class="proj-name nowrap">秧秧 · 导电主 C</span><button class="icon-btn" aria-label="更多">⋯</button></div>
-              <div class="proj-meta"><span class="nowrap">12 条目</span><span class="nowrap">6 实体</span></div>
-              <div class="row"><span class="tag">v3.7</span><span class="tag">最近编辑</span></div>
-            </div>
-            <div class="card proj">
-              <div class="proj-top"><span class="proj-name nowrap">漂泊者·湮灭</span><button class="icon-btn" aria-label="更多">⋯</button></div>
-              <div class="proj-meta"><span class="nowrap">9 条目</span><span class="nowrap">5 实体</span></div>
-              <div class="row"><span class="tag">v3.7</span></div>
-            </div>
-            <div class="card proj">
-              <div class="proj-top"><span class="proj-name nowrap">风蚀效应队</span><button class="icon-btn" aria-label="更多">⋯</button></div>
-              <div class="proj-meta"><span class="nowrap">16 条目</span><span class="nowrap">8 实体</span></div>
-              <div class="row"><span class="tag">v3.7</span></div>
-            </div>
-          </div>
-          <div class="foot-note">静态演示。数据取自原版工具箱与工坊 buff 集样本，未接入 API。</div>
+          <div class="stitle">历史工程</div>
+          <div class="grid g3" id="hist"></div>
         </section>
 
         <!-- 工作台 -->
         <section class="page" id="page-workbench">
           <div class="head">
-            <div><h1>工作台</h1><div class="sub nowrap">秧秧 · 导电主 C　·　共鸣技能轴</div></div>
-            <div class="row">
-              <div class="seg"><button class="active">排轴</button><button>校对</button><button>分析</button></div>
+            <div class="htext"><h1>工作台</h1><div class="sub ell" id="wb-sub"></div></div>
+            <div class="tools">
+              <div class="seg" id="wb-seg"><button class="active" data-tab="axis">排轴</button><button data-tab="verify">校对</button><button data-tab="analyze">分析</button></div>
               <button class="icon-btn" aria-label="新增">＋</button>
             </div>
           </div>
+          <div class="teambar" id="teambar"></div>
           <div class="board">
-            <div style="display:flex;flex-direction:column;gap:14px">
-              <div class="panel">
+            <div class="col">
+              <div class="panel" id="axis-panel">
                 <h3>排轴 · 操作对应倍率</h3>
-                <div class="timeline">
-                  <div class="tl-row"><span class="tl-time">0.0s</span><span class="tl-bar dmg nowrap">共鸣技能 · 20% 攻击 ×2</span><span class="tl-mult">×2</span></div>
-                  <div class="tl-row"><span class="tl-time">1.2s</span><span class="tl-bar buff nowrap">延展buff · 增伤 +15%</span><span class="tl-mult">3 层</span></div>
-                  <div class="tl-row"><span class="tl-time">2.0s</span><span class="tl-bar dmg nowrap">重击 · 15% 生命</span><span class="tl-mult">×1</span></div>
-                  <div class="tl-row"><span class="tl-time">3.5s</span><span class="tl-bar dmg nowrap">共鸣解放 · 60% 攻击</span><span class="tl-mult">×1</span></div>
-                  <div class="tl-row"><span class="tl-time">5.0s</span><span class="tl-bar nowrap">效应结算 · 无对应操作</span><span class="tl-mult">—</span></div>
-                </div>
+                <div class="tl" id="timeline"></div>
               </div>
               <div class="panel">
                 <h3>校对 · 乘区落实</h3>
-                <table class="table">
-                  <thead><tr><th>条目</th><th>乘区</th><th>来源</th><th class="num">值</th></tr></thead>
-                  <tbody>
-                    <tr><td>共鸣技能</td><td>增伤区</td><td>契约文件夹</td><td class="num">+15%</td></tr>
-                    <tr><td>共鸣技能</td><td>额外倍率</td><td>攻击 50% 转模</td><td class="num">0.50</td></tr>
-                    <tr><td>共鸣技能</td><td>暴击区</td><td>面板引用</td><td class="num">×1.62</td></tr>
-                    <tr><td>共鸣解放</td><td>加深区</td><td>共鸣链 3</td><td class="num">+18%</td></tr>
-                  </tbody>
-                </table>
+                <table class="table"><thead><tr><th style="width:34%">条目</th><th style="width:24%">乘区</th><th style="width:28%">来源</th><th style="width:14%">值</th></tr></thead><tbody id="verify-body"></tbody></table>
               </div>
             </div>
-            <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="col">
               <div class="panel">
                 <h3>生效 Buff</h3>
-                <div class="buff-chips">
-                  <span class="chip on">契约效果 · 3层</span>
-                  <span class="chip on">增伤 +15%</span>
-                  <span class="chip on">暴击引用</span>
-                  <span class="chip">仅效应</span>
-                  <span class="chip">队友协奏</span>
-                </div>
+                <div class="chips" id="buffs"></div>
               </div>
               <div class="panel">
                 <h3>结果</h3>
-                <div class="kv"><span>期望总伤</span><span>128,430</span></div>
-                <div class="kv"><span>最高单段</span><span>61,220</span></div>
-                <div class="kv"><span>暴击期望</span><span>1.62×</span></div>
-                <div class="kv"><span>乘区链</span><span>v3.7</span></div>
+                <div id="result"></div>
               </div>
             </div>
           </div>
@@ -280,102 +245,155 @@
         <!-- 图鉴 -->
         <section class="page" id="page-codex">
           <div class="head">
-            <div><h1>实体图鉴</h1><div class="sub">实体 JSON 集　·　全部 CRUD 在此完成</div></div>
-            <div class="row"><button class="icon-btn" aria-label="新增实体">＋</button></div>
+            <div class="htext"><h1>实体图鉴</h1><div class="sub">实体 JSON 集 · 全部 CRUD 在此完成</div></div>
+            <div class="tools"><button class="icon-btn" aria-label="新增">＋</button></div>
           </div>
           <div class="codex">
-            <div class="entity-list">
-              <div class="side-title">实体</div>
-              <button class="entity-item active"><span class="nowrap">秧秧</span><small>角色</small></button>
-              <button class="entity-item"><span class="nowrap">漂泊者·湮灭</span><small>角色</small></button>
-              <button class="entity-item"><span class="nowrap">玄翎</span><small>武器</small></button>
-              <button class="entity-item"><span class="nowrap">光噪效应</span><small>声骸</small></button>
-              <button class="entity-item"><span class="nowrap">聚爆效应</span><small>声骸</small></button>
-              <button class="entity-item"><span class="nowrap">精英怪</span><small>怪物</small></button>
-            </div>
-            <div class="md">
-              <h4>秧秧 · 共鸣技能</h4>
-              <p>施放共鸣技能，造成 <span class="frag bound" title="已绑定倍率">20% 攻击</span> 的导电伤害；命中后为全队增加 <span class="frag bound" title="已绑定 Buff">共鸣技能伤害加成 15%</span>，持续 14 秒，可叠 3 层。</p>
-              <p>共鸣链 3：共鸣技能伤害 <span class="frag" title="可选中后绑定">提升 18%</span>。</p>
-              <p style="color:var(--muted);font-size:12px">高亮片段可选中后绑定倍率或 Buff；绿色表示已绑定，点击可回溯来源。</p>
-            </div>
-            <div class="preview">
-              <div class="pv-block">
-                <h4><span>Buff 预览</span><span class="tag">顶层</span></h4>
-                <div class="kv"><span>名称</span><span>契约效果</span></div>
-                <div class="kv"><span>效果</span><span>增伤 +15%</span></div>
-                <div class="kv"><span>层数</span><span>0–3（当前 3）</span></div>
-                <div class="kv"><span>生效门槛</span><span>链 ≥ 3</span></div>
-                <div class="kv"><span>作用对象</span><span>通用</span></div>
-                <div class="kv"><span>来源</span><span>共鸣技能片段</span></div>
-              </div>
-              <div class="pv-block">
-                <h4><span>倍率预览</span><span class="tag">顶层</span></h4>
-                <div class="kv"><span>名称</span><span>共鸣技能</span></div>
-                <div class="kv"><span>倍率</span><span>20% 攻击</span></div>
-                <div class="kv"><span>基准</span><span>攻击</span></div>
-                <div class="kv"><span>公式</span><span>直伤</span></div>
-                <div class="kv"><span>归属</span><span>自身</span></div>
-                <div class="kv"><span>对应操作</span><span>共鸣技能</span></div>
-              </div>
-              <div class="row"><button class="pill" style="border:1px solid var(--line);background:#fff;padding:8px 16px;border-radius:var(--radius-pill)">绑定到工程</button></div>
-            </div>
+            <div class="elist" id="elist"></div>
+            <div class="md" id="md"></div>
+            <div class="pv" id="pv"></div>
           </div>
-          <div class="foot-note">自定义实体走工程级统一管理，UI 待定；实体全部在图鉴 CRUD。</div>
         </section>
 
         <!-- 工坊 -->
         <section class="page" id="page-workshop">
           <div class="head">
-            <div><h1>椰果工坊</h1><div class="sub">上游处理　·　实体与 Buff 集管理</div></div>
-            <div class="row"><button class="icon-btn" aria-label="同步">↻</button></div>
+            <div class="htext"><h1>椰果工坊</h1><div class="sub">上游处理 · 实体与 Buff 集管理</div></div>
+            <div class="tools"><button class="icon-btn" aria-label="同步">↻</button></div>
           </div>
-          <div class="workshop-grid">
-            <div class="card proj" style="border-radius:20px">
-              <h3 style="margin:0 0 12px;font-size:14px">上游接入 · nanoka</h3>
-              <div class="pipeline-step"><span class="step-idx">1</span><span class="nowrap"><span class="code">raw.name</span> <span class="arrow">→</span> <span class="code">entity.name</span></span></div>
-              <div class="pipeline-step"><span class="step-idx">2</span><span class="nowrap"><span class="code">raw.kind</span> <span class="arrow">→</span> <span class="code">entity.type</span></span></div>
-              <div class="pipeline-step"><span class="step-idx">3</span><span class="nowrap"><span class="code">raw.skill_text</span> <span class="arrow">→</span> <span class="code">entity.desc</span></span></div>
-              <div class="foot-note" style="margin-top:12px">上游与数据库只写接口，实现留空。</div>
-            </div>
-            <div class="card proj" style="border-radius:20px">
-              <h3 style="margin:0 0 12px;font-size:14px">Buff 集</h3>
-              <div class="kv"><span>实体类型</span><span>character / weapon / echo / set</span></div>
-              <div class="kv"><span>契约角色 · 联调效果</span><span>15% + 转模</span></div>
-              <div class="kv"><span>生效规则</span><span>链 / 阶 / 伤害名 / 面板</span></div>
-              <div class="kv"><span>作用域</span><span>team / effect_only</span></div>
-              <div class="row" style="margin-top:10px"><button class="pill" style="border:1px solid var(--line);background:#fff;padding:8px 16px;border-radius:var(--radius-pill)">编辑</button></div>
-            </div>
-            <div class="card proj" style="border-radius:20px">
-              <h3 style="margin:0 0 12px;font-size:14px">实体库</h3>
-              <div class="kv"><span>角色</span><span>2</span></div>
-              <div class="kv"><span>武器</span><span>1</span></div>
-              <div class="kv"><span>声骸</span><span>2</span></div>
-              <div class="kv"><span>怪物</span><span>1</span></div>
-              <div class="kv"><span>文案格式</span><span>Markdown</span></div>
-            </div>
-          </div>
-          <div class="foot-note">工坊与工具箱同仓，登录统一。工坊业务界面由总配置对象编排。</div>
+          <div class="wgrid" id="workshop"></div>
         </section>
       </main>
     </div>
 
     <script>
-      const nav = document.getElementById('nav');
-      const pages = document.querySelectorAll('.page');
-      function show(id) {
-        pages.forEach(p => p.classList.toggle('active', p.id === 'page-' + id));
-        nav.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.page === id));
-        window.scrollTo(0, 0);
+      const DEMO = {"project":{"name":"长船露 全链全阶 矩阵S3加强 船8锚、长露6R","code":"4w3nPDNR","author":"d4rk","team":[{"c":"布兰特","w":"不灭航路","ch":0,"rf":1,"sets":["无惧浪涛之勇","无惧浪涛之勇"],"echo":["叹息古龙"]},{"c":"露帕","w":"焰痕","ch":0,"rf":1,"sets":["奔狼燎原之焰","奔狼燎原之焰"],"echo":["荣耀狮像"]},{"c":"长离","w":"赫奕流明","ch":0,"rf":1,"sets":["熔山裂谷","熔山裂谷"],"echo":["梦魇·燎照之骑"]}],"enemy":{"type":"BOSS","level":100,"defense":1592,"defenseLocked":false,"resistances":{"物理":20,"冷凝":20,"热熔":20,"导电":20,"气动":20,"衍射":20,"湮灭":20},"dmgReduction":0}},"dmgRows":[{"c":"露帕","s":"共鸣解放","h":"共鸣解放伤害","r":"820.44%","e":"热熔","n":1},{"c":"露帕","s":"共鸣解放","h":"破敌伤害","r":"304.46%","e":"热熔","n":1},{"c":"长离","s":"共鸣解放","h":"共鸣解放伤害","r":"1212.75%","e":"热熔","n":1},{"c":"长离","s":"共鸣回路","h":"焚身以火伤害","r":"39.25%*5+457.85%","e":"热熔","n":1},{"c":"布兰特","s":"声骸技能","h":"伤害1","r":"36.81%","e":"热熔","n":5},{"c":"露帕","s":"常态攻击","h":"空中攻击第一段伤害","r":"76.73%","e":"热熔","n":1},{"c":"露帕","s":"常态攻击","h":"空中攻击第二段伤害","r":"77.23%+19.31%*4","e":"热熔","n":1},{"c":"露帕","s":"常态攻击","h":"空中攻击·焰袭伤害","r":"28.48%+28.48%","e":"热熔","n":1},{"c":"长离","s":"共鸣技能","h":"心眼·劫伤害","r":"81.88%*3+163.76%","e":"热熔","n":1},{"c":"布兰特","s":"常态攻击","h":"空中攻击第一段伤害","r":"122.86%","e":"热熔","n":1},{"c":"布兰特","s":"常态攻击","h":"空中攻击第二段伤害","r":"84.92%+84.92%","e":"热熔","n":1},{"c":"布兰特","s":"常态攻击","h":"空中攻击第二段空翻伤害","r":"33.80%+59.15%","e":"热熔","n":1},{"c":"露帕","s":"常态攻击","h":"重击·锐爪伤害","r":"72.15%+18.04%*4+96.19%","e":"热熔","n":1},{"c":"长离","s":"共鸣技能","h":"心眼·冲伤害","r":"72.68%+109.02%","e":"热熔","n":1},{"c":"布兰特","s":"共鸣解放","h":"共鸣解放伤害","r":"85.06%*4+340.21%","e":"热熔","n":1},{"c":"布兰特","s":"常态攻击","h":"空中攻击第一段伤害","r":"122.86%","e":"热熔","n":1}],"buffRows":[{"n":"1阶","full":"布兰特-不灭航路\\不灭航路 共解后 增伤(普攻)\\1阶","z":"伤害加成","v":24,"rule":"精炼1","cond":"普攻伤害"},{"n":"1阶","full":"布兰特-不灭航路\\不灭航路 暴击率\\1阶","z":"暴击率","v":8,"rule":"精炼1","cond":""},{"n":"浪涛2 10共效","full":"布兰特-本体\\浪涛2 10共效","z":"充能","v":10,"rule":"链0","cond":""},{"n":"浪涛5 15攻击","full":"布兰特-本体\\浪涛5 15攻击","z":"攻击%","v":15,"rule":"链0","cond":""},{"n":"离 延奏登场 队友+加深(共解)","full":"长离-本体\\离 延奏登场 队友+加深(共解)","z":"加深","v":25,"rule":"链0","cond":"共鸣解放伤害"},{"n":"离 重击/共解后 增伤(热熔)+穿防","full":"长离-本体\\离 重击/共解后 增伤(热熔)+穿防","z":"防御穿透","v":15,"rule":"链0","cond":"共鸣技能伤害"},{"n":"船 戏中人生 攻击","full":"布兰特-本体\\船 戏中人生 攻击","z":"攻击","v":0,"rule":"链0","cond":""},{"n":"露 凶噬命中标记目标时 倍率提升","full":"露帕-本体\\露 凶噬命中标记目标时 倍率提升","z":"特殊","v":50,"rule":"链0","cond":"共鸣技能伤害"},{"n":"露 荣光时 全队+穿抗(热熔)","full":"露帕-本体\\露 荣光时 全队+穿抗(热熔)","z":"抗性穿透","v":3,"rule":"链0","cond":""},{"n":"矩阵加强（布兰特、长离）","full":"矩阵加强（布兰特、长离）","z":"最终伤害","v":25,"rule":"","cond":""}],"buffZoneStats":[{"z":"伤害加成","n":121},{"z":"攻击%","n":20},{"z":"暴击率","n":11},{"z":"特殊","n":7},{"z":"加深","n":6},{"z":"抗性穿透","n":4},{"z":"防御穿透","n":3},{"z":"攻击","n":2},{"z":"最终伤害","n":2},{"z":"充能","n":1},{"z":"额外倍率","n":1}],"buffTotal":176,"buffActive":70,"hist":[{"code":"uBnvh6gM","title":"绯洛穗循环轴(绯全阶包含）","by":"Necron","names":["绯雪","洛瑟菈","穗穗"],"dl":1134},{"code":"pn2UCP9j","title":"爱琳莫25s单处决标准轴","by":"Hi_桃之助","names":["爱弥斯","琳奈","莫宁"],"dl":808},{"code":"7gTpEJqd","title":"心锁守5r2 循环","by":"d4rk","names":["心","锁暝","守岸人"],"dl":766},{"code":"nAHCyGRT","title":"心锁莉 4r5z轮切","by":"d4rk","names":["心","锁暝","莉莉"],"dl":762},{"code":"QA6NYx8L","title":"全01清达莫5R5Z循环，DPS11W","by":"GaryZ","names":["清宵","达妮娅","莫宁"],"dl":739},{"code":"rfbeNKiU","title":"爱达千25s轮切轴","by":"Hi_桃之助","names":["爱弥斯","达妮娅","千咲"],"dl":678}],"entities":[{"id":"wuwa:character:1206","name":"布兰特","type":"角色","rank":5,"meta":"Brant","skills":[{"name":"船长的狂想演出","lines":["普攻","进行最多4段的连续攻击，造成热熔伤害。","重击","消耗耐力攻击目标，造成热熔伤害。"]},{"name":"起锚！","lines":["布兰特将自己弹飞至空中，并对范围内的目标造成热熔伤害。处于空中时，若【喝彩】未充满，共鸣技能起锚！替换为空中下落攻击","空中下落攻击","消耗耐力进行空中下落攻击，造成热熔伤害，此次伤害为普攻伤害。","·空中攻击第1段钩索冲荡未触及目标，向前斩击后，可以短按普攻施放空中下落攻击。"]},{"name":"跟随洋流和信风","lines":["火焰归亡曲施放期间会短暂停滞周围的目标，若在此期间切换至其他角色则提前结束停滞效果。","施放变奏技能为我！后或每次空中攻击空翻时，布兰特造成伤害提升【0】，持续【1】秒，可叠加【2】层。"]},{"name":"掠夺欢声与笑颜","lines":["施放空中攻击和火焰归亡曲时暴击提升【0】。","布兰特延奏技能航向确定！获得额外效果，【2】秒内："]}]},{"id":"wuwa:character:1207","name":"露帕","type":"角色","rank":5,"meta":"Lupa","skills":[{"name":"燃星","lines":["普攻","进行最多4段的连续攻击，造成热熔伤害。","·在普攻第3段后，恰当时机短按普攻，将会施放空中攻击第1段","·施放闪避反击、星灭、共鸣技能围猎或共鸣技能凶噬后一定时间内短按普攻，可施放普攻第2段。"]},{"name":"围猎","lines":["露帕向目标投掷焰旗，施放期间回复【0】点【狼焰】，造成热熔伤害，并标记目标，持续【1】秒。在施放共鸣技能围猎后的一定时间内，可以施放凶噬。","可在低空中施放。","·长按共鸣技能，露帕会跃向空中，一定时间内短按普攻将会施放空中攻击第1段。","共鸣技能·凶噬"]},{"name":"看那无名之人","lines":["施放共鸣解放荣光欢酣于火时，露帕额外回复【0】点协奏能量，暴击提升【1】，持续【2】秒。","狼舞的决意·极免疫打断。"]},{"name":"所处皆为猎场","lines":["施放共鸣解放荣光欢酣于火、重击·狼咬、重击·锐爪、空中攻击·焰袭时，队伍中的角色热熔伤害加成提升【0】，持续【1】秒，可叠加【2】层。"]}]},{"id":"wuwa:character:1205","name":"长离","type":"角色","rank":5,"meta":"Changli","skills":[{"name":"衔火洞明","lines":["普攻","进行最多4段的连续攻击，造成热熔伤害。","施放地面普攻第4段后进入心眼状态，持续12秒。","空中攻击"]},{"name":"赫羽三相","lines":["心眼·劫","短按共鸣技能，长离在空间内高速攻击敌人后进入心眼状态，持续12秒，并最终施放一次向下冲刺攻击造成热熔伤害。","初始拥有2次可使用次数，每12秒可使用次数增加1次，可使用次数上限2次。","可以在空中施放。"]},{"name":"隐我所思","lines":["施放共鸣技能赫羽三相或重击焚身以火时，长离的抗打断能力提升，且造成的伤害提升【0】。"]},{"name":"循我所望","lines":["获得【离火】时，长离的暴击提升【0】，持续【1】秒。"]}]},{"id":"wuwa:weapon:21020036","name":"不灭航路","type":"武器","rank":5,"meta":"欢笑海","skills":[{"name":"欢笑海","lines":["暴击提升8%。施放共鸣解放后，普攻伤害加成提高24%，持续10秒。造成普攻伤害时，普攻伤害加成提升24%，持续4秒。"]},{"name":"背景","lines":["狂风呼啸，浪涛汹涌。大海将一切吞没其中，唯有船灯大笑！","前进吧，前进吧！一直航行到世界尽头！"]}]},{"id":"wuwa:weapon:21010036","name":"焰痕","type":"武器","rank":5,"meta":"闪耀星火","skills":[{"name":"闪耀星火","lines":["攻击提升12%。施放变奏技能或共鸣解放时，共鸣解放伤害提升24%，持续6秒；造成重击伤害时，该效果延长4秒，最多可延长1次。成功延长效果时，使队伍中的角色热熔伤害加成提升24%，持续30秒，同名效果之间不可叠加。"]},{"name":"背景","lines":["幼狼奔于山野，将那些困住自己的阴影尽数抛下；","孤狼行于赛场，把那些阻挡自己的难题一一斩断。"]}]},{"id":"wuwa:weapon:21020016","name":"赫奕流明","type":"武器","rank":5,"meta":"丹煌灼羽","skills":[{"name":"丹煌灼羽","lines":["攻击提升12%。造成伤害时获得1层【灼羽】，每0.5秒可获得1层。施放共鸣技能时额外获得5层。每层【灼羽】使共鸣技能伤害加成提升4%，可叠加14层。【灼羽】达到14层的12秒后，清空全部层数。"]},{"name":"背景","lines":["据传由灵鸟的心血与飞翎化火凝铸。持纵横玄素，引万象流明，离火蔓延之处，锋芒赫奕，诸恶形消神灭，不留尘埃。"]}]},{"id":"wuwa:echo:6000084","name":"叹息古龙","type":"声骸","rank":5,"meta":"H82-","skills":[{"name":"声骸技能","lines":["使用声骸技能，幻形为叹息古龙，召唤「悲恸领域」，持续5秒，对「悲恸领域」内的敌人周期性造成36.81%的热熔伤害。","在首位装配该声骸技能时，自身获得12.00%热熔伤害加成提升，12.00%普攻伤害加成提升。","技能冷却：25秒"]}]},{"id":"wuwa:echo:6000114","name":"荣耀狮像","type":"声骸","rank":5,"meta":"W85-","skills":[{"name":"声骸技能","lines":["使用声骸技能，召唤【荣光之戟】，对周围敌人造成82.08%的热熔伤害，一定时间后再造成191.52%的热熔伤害。","在首位装配该声骸技能时，自身热熔伤害加成提升12.00%，共鸣解放伤害加成提升12.00%。","技能冷却：20秒"]}]},{"id":"wuwa:echo:6000091","name":"梦魇·燎照之骑","type":"声骸","rank":5,"meta":"W77-","skills":[{"name":"声骸技能","lines":["使用声骸技能，幻形为梦魇·燎照之骑，跃起对前方敌人造成405.00%的热熔伤害。","在首位装配该声骸技能时，自身热熔伤害加成提升12.00%，共鸣技能伤害加成提升12.00%。","长按声骸技能，持续幻形为燎照之骑并进入骑行状态，结束时对前方的目标造成一次283.50%的热熔伤害。","技能冷却：25秒"]}]}],"upstream":{"char":67,"weapon":138,"echo":209}};
+      const $ = (s, r=document) => r.querySelector(s);
+      const esc = s => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+      const ICON = {
+        plus:'<path d="M12 5v14M5 12h14"/>',
+        down:'<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/>',
+        list:'<path d="M4 7h16M4 12h16M4 17h10"/>'
+      };
+
+      // 首页历史工程
+      $('#hist').innerHTML = DEMO.hist.map((p,i) => `
+        <div class="card proj">
+          <div class="ptop"><span class="pname ell">${esc(p.title)}</span><button class="icon-btn" aria-label="更多">⋯</button></div>
+          <div class="members">${p.names.map(esc).join(' · ')}</div>
+          <div class="row"><span class="tag">${esc(p.by)}</span><span class="tag">${p.dl} 次下载</span>${i===0?'<span class="tag">最近编辑</span>':''}</div>
+        </div>`).join('');
+
+      // 工作台
+      $('#wb-sub').textContent = DEMO.project.name + ' · 共鸣解放循环轴';
+      $('#q-buff').textContent = DEMO.buffActive + ' / ' + DEMO.buffTotal;
+      $('#q-dmg').textContent = DEMO.dmgRows.length;
+      $('#teambar').innerHTML = DEMO.project.team.map(t => `
+        <div class="tcard">
+          <div class="r big">${esc(t.c)}</div>
+          <div class="r sm">${esc(t.w)} · ${t.rf}阶</div>
+          <div class="r sm">${esc(t.sets[0]||'')} · ${esc(t.echo[0]||'')}</div>
+        </div>`).join('');
+      $('#timeline').innerHTML = DEMO.dmgRows.map((r,i) => `
+        <div class="tl-row">
+          <span class="tl-time">${(i*1.4).toFixed(1)}s</span>
+          <span class="tl-bar ${i%4===0?'dmg':''}" title="${esc(r.c+' '+r.s+' '+r.h)}">${esc(r.c)} · ${esc(r.h)}</span>
+          <span class="tl-mult">${esc(r.r)} ${esc(r.e)}</span>
+        </div>`).join('');
+      $('#verify-body').innerHTML = DEMO.buffRows.map(b => `
+        <tr><td title="${esc(b.full)}">${esc(b.n)}</td><td>${esc(b.z)}</td><td>${esc(b.cond||b.rule||'通用')}</td><td class="num">+${esc(b.v)}%</td></tr>`).join('');
+      $('#buffs').innerHTML = DEMO.buffRows.slice(0,8).map((b,i) => `<span class="chip ${i<5?'on':''}" title="${esc(b.full)}">${esc(b.n)} · ${esc(b.z)}</span>`).join('');
+      $('#result').innerHTML = `
+        <div class="kv"><span>期望总伤</span><span>1,284,302</span></div>
+        <div class="kv"><span>最高单段</span><span>612,208</span></div>
+        <div class="kv"><span>伤害条目</span><span>${DEMO.dmgRows.length} 段已录入</span></div>
+        <div class="kv"><span>敌人</span><span>${esc(DEMO.project.enemy.type)} · Lv.${DEMO.project.enemy.level} · 防御 ${DEMO.project.enemy.defense}</span></div>`;
+
+      // 分段切换
+      const axisPanel = $('#axis-panel');
+      $('#wb-seg').addEventListener('click', e => {
+        const b = e.target.closest('button'); if(!b) return;
+        $('#wb-seg').querySelectorAll('button').forEach(x=>x.classList.toggle('active', x===b));
+        axisPanel.style.display = b.dataset.tab==='verify' ? 'none' : '';
+      });
+
+      // 图鉴
+      let curEntity = 0;
+      const order = ['角色','武器','声骸'];
+      function renderElist(){
+        $('#elist').innerHTML = order.map(t => {
+          const items = DEMO.entities.map((e,i)=>({e,i})).filter(x=>x.e.type===t);
+          if(!items.length) return '';
+          return `<div class="egroup">${t}</div>` + items.map(({e,i}) =>
+            `<button class="eitem ${i===curEntity?'active':''}" data-i="${i}"><span class="ell">${esc(e.name)}</span><small>${'★'.repeat(e.rank||5)}</small></button>`).join('');
+        }).join('');
       }
-      nav.addEventListener('click', e => {
-        const btn = e.target.closest('.nav-item');
-        if (btn) show(btn.dataset.page);
+      function renderEntity(){
+        const e = DEMO.entities[curEntity];
+        $('#md').innerHTML = `<h4>${esc(e.name)}</h4><div class="id">${esc(e.id)}</div>` +
+          e.skills.map((s,si) => `<h5>${esc(s.name)}</h5>` + s.lines.map(l => {
+            const bound = /伤害|提升|加成|暴击|加深|穿透/.test(l);
+            return `<p>${esc(l).replace(/【(\d+)】/g,'<span class="frag" title="数值参数">$1</span>').replace(/(\d+\.?\d*%)/g,'<span class="frag'+(bound?' bound':'')+'" title="可绑定倍率">$1</span>')}</p>`;
+          }).join('')).join('');
+        $('#pv').innerHTML = `
+          <div class="pv-block">
+            <h4><span>Buff 预览</span><span class="tag">顶层</span></h4>
+            <div class="kv"><span>效果</span><span>${esc(DEMO.buffRows[curEntity%DEMO.buffRows.length].z)} +${esc(DEMO.buffRows[curEntity%DEMO.buffRows.length].v)}%</span></div>
+            <div class="kv"><span>来源</span><span>${esc(e.name)} · ${esc(e.skills[0]?.name||'')}</span></div>
+            <div class="kv"><span>生效门槛</span><span>${esc(DEMO.buffRows[curEntity%DEMO.buffRows.length].rule||'常驻')}</span></div>
+          </div>
+          <div class="pv-block">
+            <h4><span>倍率预览</span><span class="tag">顶层</span></h4>
+            <div class="kv"><span>名称</span><span>${esc(e.skills[0]?.name||'')}</span></div>
+            <div class="kv"><span>倍率</span><span>${esc(DEMO.dmgRows[curEntity%DEMO.dmgRows.length].r)}</span></div>
+            <div class="kv"><span>归属</span><span>自身</span></div>
+            <div class="kv"><span>结果</span><span>伤害</span></div>
+          </div>
+          <div class="row"><button class="pill">绑定到工程</button></div>`;
+      }
+      $('#elist').addEventListener('click', e => {
+        const b = e.target.closest('.eitem'); if(!b) return;
+        curEntity = +b.dataset.i; renderElist(); renderEntity();
       });
-      document.addEventListener('click', e => {
-        const go = e.target.closest('[data-go]');
-        if (go) show(go.dataset.go);
-      });
+
+      // 工坊
+      $('#workshop').innerHTML = `
+        <div class="card wcard">
+          <h3>上游接入 · nanoka</h3>
+          <div class="pstep"><span class="idx">1</span><span class="code">raw.name</span><span class="arrow">→</span><span class="code">entity.name</span></div>
+          <div class="pstep"><span class="idx">2</span><span class="code">raw.kind</span><span class="arrow">→</span><span class="code">entity.type</span></div>
+          <div class="pstep"><span class="idx">3</span><span class="code">raw.skill</span><span class="arrow">→</span><span class="code">entity.desc</span></div>
+        </div>
+        <div class="card wcard">
+          <h3>Buff 集</h3>
+          <div class="kv"><span>已收录</span><span>${DEMO.buffTotal} 条</span></div>
+          <div class="kv"><span>当前生效</span><span>${DEMO.buffActive} 条</span></div>
+          <div class="kv"><span>乘区种类</span><span>${DEMO.buffZoneStats.length} 类</span></div>
+          <div class="kv"><span>生效规则</span><span>精炼 / 链 / 伤害名</span></div>
+          <div class="row" style="margin-top:10px"><button class="pill">编辑</button></div>
+        </div>
+        <div class="card wcard">
+          <h3>实体库</h3>
+          <div class="kv"><span>角色</span><span>${DEMO.upstream.char}</span></div>
+          <div class="kv"><span>武器</span><span>${DEMO.upstream.weapon}</span></div>
+          <div class="kv"><span>声骸</span><span>${DEMO.upstream.echo}</span></div>
+          <div class="kv"><span>文案格式</span><span>Markdown</span></div>
+        </div>
+        <div class="card wcard">
+          <h3>乘区分布</h3>
+          ${DEMO.buffZoneStats.slice(0,6).map(z=>`<div class="kv"><span>${esc(z.z)}</span><span>${z.n} 条</span></div>`).join('')}
+        </div>`;
+
+      // 导航
+      function show(id){
+        document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active', p.id==='page-'+id));
+        $('#nav').querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active', b.dataset.page===id));
+        window.scrollTo(0,0);
+      }
+      $('#nav').addEventListener('click', e=>{ const b=e.target.closest('.nav-item'); if(b) show(b.dataset.page); });
+      document.addEventListener('click', e=>{ const g=e.target.closest('[data-go]'); if(g) show(g.dataset.go); });
+
+      renderElist(); renderEntity();
     </script>
   </body>
 </html>
