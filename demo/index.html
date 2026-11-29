@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>椰果工具箱 · 静态演示</title>
+    <style>
+      :root {
+        --ink: #111;
+        --paper: #fff;
+        --muted: #888;
+        --line: #e6e6e6;
+        --soft: #f5f5f5;
+        --radius-pill: 999px;
+        --radius-card: 28px;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+        font-size: 14px;
+      }
+      .nowrap { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      button { font: inherit; cursor: pointer; }
+      .icon-btn {
+        width: 34px; height: 34px; border: 0; border-radius: 50%;
+        background: var(--soft); color: var(--ink); display: inline-flex;
+        align-items: center; justify-content: center; padding: 0; flex: none;
+      }
+      .icon-btn:hover { background: #e8e8e8; }
+      .icon-btn svg { width: 16px; height: 16px; }
+      .pill { border-radius: var(--radius-pill); }
+      .card { border-radius: var(--radius-card); border: 1px solid var(--line); background: var(--paper); }
+      .app { display: flex; min-height: 100vh; }
+
+      /* 侧边栏：承载速查，不用于切换工程 */
+      .side {
+        width: 232px; flex: none; border-right: 1px solid var(--line);
+        padding: 20px 16px; display: flex; flex-direction: column; gap: 18px;
+        position: sticky; top: 0; height: 100vh; overflow: auto;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; }
+      .brand-mark { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 700; }
+      .brand-name { font-weight: 700; font-size: 15px; }
+      .side-group { display: flex; flex-direction: column; gap: 6px; }
+      .side-title { font-size: 11px; color: var(--muted); letter-spacing: .08em; }
+      .nav-item {
+        border: 0; background: transparent; text-align: left; padding: 9px 12px;
+        border-radius: var(--radius-pill); width: 100%; display: flex; align-items: center; gap: 9px;
+      }
+      .nav-item:hover { background: var(--soft); }
+      .nav-item.active { background: var(--ink); color: #fff; }
+      .nav-item .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .5; }
+      .quick-card { padding: 14px; border-radius: 18px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+      .quick-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+      .quick-row span:first-child { color: var(--muted); }
+
+      /* 主区 */
+      .main { flex: 1; min-width: 0; padding: 24px 28px 60px; }
+      .page { display: none; }
+      .page.active { display: block; }
+      .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+      .head h1 { font-size: 22px; margin: 0; font-weight: 700; }
+      .head .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+      .row { display: flex; gap: 12px; align-items: center; }
+      .seg { display: inline-flex; background: var(--soft); border-radius: var(--radius-pill); padding: 3px; gap: 2px; }
+      .seg button { border: 0; background: transparent; padding: 7px 14px; border-radius: var(--radius-pill); font-size: 13px; }
+      .seg button.active { background: var(--ink); color: #fff; }
+
+      /* 首页入口 */
+      .hero { padding: 32px; border-radius: var(--radius-card); border: 1px solid var(--line); text-align: center; margin-bottom: 22px; }
+      .hero h2 { font-size: 26px; margin: 0 0 6px; }
+      .hero p { color: var(--muted); margin: 0 0 20px; }
+      .entries { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+      .entry {
+        border: 1px solid var(--line); border-radius: var(--radius-pill); background: #fff;
+        padding: 12px 22px; display: flex; align-items: center; gap: 9px; font-weight: 600;
+        white-space: nowrap; flex: none;
+      }
+      .entry svg { width: 16px; height: 16px; flex: none; }
+      .entry.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+      .entry:hover { transform: translateY(-1px); }
+
+      .section-title { font-size: 12px; color: var(--muted); margin: 22px 0 10px; letter-spacing: .05em; }
+      .grid { display: grid; gap: 12px; }
+      .grid-3 { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+      .grid-2 { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
+      .proj { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+      .proj-top { display: flex; align-items: center; justify-content: space-between; }
+      .proj-name { font-weight: 700; }
+      .proj-meta { font-size: 12px; color: var(--muted); display: flex; gap: 12px; }
+      .tag { font-size: 11px; padding: 3px 10px; border-radius: var(--radius-pill); background: var(--soft); }
+
+      /* 工作台 */
+      .board { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 14px; }
+      .panel { padding: 16px; border-radius: 20px; border: 1px solid var(--line); }
+      .panel h3 { margin: 0 0 12px; font-size: 14px; }
+      .timeline { display: flex; flex-direction: column; gap: 6px; }
+      .tl-row { display: grid; grid-template-columns: 60px minmax(0,1fr) 78px; gap: 8px; align-items: center; }
+      .tl-time { font-size: 12px; color: var(--muted); }
+      .tl-bar { height: 30px; background: var(--soft); border-radius: var(--radius-pill); display: flex; align-items: center; padding: 0 12px; font-size: 12px; }
+      .tl-bar.dmg { background: var(--ink); color: #fff; }
+      .tl-bar.buff { background: #ededed; color: #333; }
+      .tl-mult { font-size: 12px; text-align: right; }
+      .table { width: 100%; border-collapse: collapse; font-size: 12px; }
+      .table th, .table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+      .table th { color: var(--muted); font-weight: 500; }
+      .table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+      .buff-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .chip { border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 5px 10px; font-size: 12px; display: inline-flex; gap: 6px; align-items: center; }
+      .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+      /* 图鉴：左 markdown 右预览 */
+      .codex { display: grid; grid-template-columns: 220px minmax(280px,1fr) minmax(280px,1fr); gap: 14px; }
+      .entity-list { padding: 12px; border-radius: 20px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+      .entity-item { border: 0; background: transparent; text-align: left; padding: 9px 12px; border-radius: var(--radius-pill); display: flex; justify-content: space-between; align-items: center; }
+      .entity-item:hover { background: var(--soft); }
+      .entity-item.active { background: var(--ink); color: #fff; }
+      .entity-item small { opacity: .6; font-size: 11px; }
+      .md { padding: 18px; border-radius: 20px; border: 1px solid var(--line); line-height: 1.7; font-size: 13px; }
+      .md h4 { margin: 0 0 10px; font-size: 15px; }
+      .md p { margin: 8px 0; }
+      .md .frag { background: #fff6c8; border-radius: 4px; padding: 1px 3px; cursor: text; }
+      .md .frag.bound { background: #d8f0d8; }
+      .preview { padding: 18px; border-radius: 20px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+      .pv-block { border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+      .pv-block h4 { margin: 0 0 10px; font-size: 13px; display: flex; justify-content: space-between; }
+      .kv { display: flex; justify-content: space-between; font-size: 12px; padding: 4px 0; }
+      .kv span:first-child { color: var(--muted); }
+
+      /* 工坊 */
+      .workshop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 12px; }
+      .pipeline-step { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+      .pipeline-step:last-child { border-bottom: 0; }
+      .step-idx { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 11px; flex: none; }
+      .arrow { color: var(--muted); }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; background: var(--soft); padding: 2px 5px; border-radius: 4px; }
+
+      .foot-note { color: var(--muted); font-size: 11px; margin-top: 26px; border-top: 1px solid var(--line); padding-top: 12px; }
+      @media (max-width: 860px) {
+        .app { flex-direction: column; }
+        .side { width: 100%; height: auto; position: static; border-right: 0; border-bottom: 1px solid var(--line); }
+        .side .quick-card { display: none; }
+        .board { grid-template-columns: 1fr; }
+        .codex { grid-template-columns: 1fr; }
+        .main { padding: 18px 16px 50px; min-width: 0; overflow-x: hidden; }
+        .hero { padding: 24px 16px; }
+        .entries { flex-wrap: wrap; }
+        .entry { padding: 10px 16px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <!-- 侧边栏：速查，不用于切换工程 -->
+      <aside class="side">
+        <div class="brand">
+          <div class="brand-mark">椰</div>
+          <div class="brand-name nowrap">椰果工具箱</div>
+        </div>
+        <div class="side-group" id="nav">
+          <div class="side-title">工作区</div>
+          <button class="nav-item active" data-page="home"><span class="dot"></span>首页</button>
+          <button class="nav-item" data-page="workbench"><span class="dot"></span>工作台</button>
+          <button class="nav-item" data-page="codex"><span class="dot"></span>实体图鉴</button>
+          <button class="nav-item" data-page="workshop"><span class="dot"></span>椰果工坊</button>
+        </div>
+        <div class="side-group">
+          <div class="side-title">速查</div>
+          <div class="quick-card">
+            <div class="quick-row"><span>当前工程</span><span class="nowrap">秧秧 · 导电</span></div>
+            <div class="quick-row"><span>实体</span><span>6 已引用</span></div>
+            <div class="quick-row"><span>伤害条目</span><span>12</span></div>
+            <div class="quick-row"><span>生效 Buff</span><span>9</span></div>
+            <div class="quick-row"><span>倍率链</span><span>v3.7</span></div>
+          </div>
+          <div class="quick-card">
+            <div class="side-title">乘区顺序</div>
+            <div class="quick-row"><span>加深 → 增伤 → 易伤</span></div>
+            <div class="quick-row"><span>免伤 → 防御 → 集谐</span></div>
+            <div class="quick-row"><span>终伤 → 特殊 → 双暴</span></div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <!-- 首页 -->
+        <section class="page active" id="page-home">
+          <div class="hero">
+            <h2>椰果工具箱</h2>
+            <p>一切皆配置的鸣潮拉表工具</p>
+            <div class="entries">
+              <button class="entry primary" data-go="workbench">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>新建工程</button>
+              <button class="entry">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>导入</button>
+              <button class="entry" data-go="workshop">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>从工坊下载</button>
+            </div>
+          </div>
+          <div class="section-title">历史工程</div>
+          <div class="grid grid-3">
+            <div class="card proj">
+              <div class="proj-top"><span class="proj-name nowrap">秧秧 · 导电主 C</span><button class="icon-btn" aria-label="更多">⋯</button></div>
+              <div class="proj-meta"><span class="nowrap">12 条目</span><span class="nowrap">6 实体</span></div>
+              <div class="row"><span class="tag">v3.7</span><span class="tag">最近编辑</span></div>
+            </div>
+            <div class="card proj">
+              <div class="proj-top"><span class="proj-name nowrap">漂泊者·湮灭</span><button class="icon-btn" aria-label="更多">⋯</button></div>
+              <div class="proj-meta"><span class="nowrap">9 条目</span><span class="nowrap">5 实体</span></div>
+              <div class="row"><span class="tag">v3.7</span></div>
+            </div>
+            <div class="card proj">
+              <div class="proj-top"><span class="proj-name nowrap">风蚀效应队</span><button class="icon-btn" aria-label="更多">⋯</button></div>
+              <div class="proj-meta"><span class="nowrap">16 条目</span><span class="nowrap">8 实体</span></div>
+              <div class="row"><span class="tag">v3.7</span></div>
+            </div>
+          </div>
+          <div class="foot-note">静态演示。数据取自原版工具箱与工坊 buff 集样本，未接入 API。</div>
+        </section>
+
+        <!-- 工作台 -->
+        <section class="page" id="page-workbench">
+          <div class="head">
+            <div><h1>工作台</h1><div class="sub nowrap">秧秧 · 导电主 C　·　共鸣技能轴</div></div>
+            <div class="row">
+              <div class="seg"><button class="active">排轴</button><button>校对</button><button>分析</button></div>
+              <button class="icon-btn" aria-label="新增">＋</button>
+            </div>
+          </div>
+          <div class="board">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="panel">
+                <h3>排轴 · 操作对应倍率</h3>
+                <div class="timeline">
+                  <div class="tl-row"><span class="tl-time">0.0s</span><span class="tl-bar dmg nowrap">共鸣技能 · 20% 攻击 ×2</span><span class="tl-mult">×2</span></div>
+                  <div class="tl-row"><span class="tl-time">1.2s</span><span class="tl-bar buff nowrap">延展buff · 增伤 +15%</span><span class="tl-mult">3 层</span></div>
+                  <div class="tl-row"><span class="tl-time">2.0s</span><span class="tl-bar dmg nowrap">重击 · 15% 生命</span><span class="tl-mult">×1</span></div>
+                  <div class="tl-row"><span class="tl-time">3.5s</span><span class="tl-bar dmg nowrap">共鸣解放 · 60% 攻击</span><span class="tl-mult">×1</span></div>
+                  <div class="tl-row"><span class="tl-time">5.0s</span><span class="tl-bar nowrap">效应结算 · 无对应操作</span><span class="tl-mult">—</span></div>
+                </div>
+              </div>
+              <div class="panel">
+                <h3>校对 · 乘区落实</h3>
+                <table class="table">
+                  <thead><tr><th>条目</th><th>乘区</th><th>来源</th><th class="num">值</th></tr></thead>
+                  <tbody>
+                    <tr><td>共鸣技能</td><td>增伤区</td><td>契约文件夹</td><td class="num">+15%</td></tr>
+                    <tr><td>共鸣技能</td><td>额外倍率</td><td>攻击 50% 转模</td><td class="num">0.50</td></tr>
+                    <tr><td>共鸣技能</td><td>暴击区</td><td>面板引用</td><td class="num">×1.62</td></tr>
+                    <tr><td>共鸣解放</td><td>加深区</td><td>共鸣链 3</td><td class="num">+18%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="panel">
+                <h3>生效 Buff</h3>
+                <div class="buff-chips">
+                  <span class="chip on">契约效果 · 3层</span>
+                  <span class="chip on">增伤 +15%</span>
+                  <span class="chip on">暴击引用</span>
+                  <span class="chip">仅效应</span>
+                  <span class="chip">队友协奏</span>
+                </div>
+              </div>
+              <div class="panel">
+                <h3>结果</h3>
+                <div class="kv"><span>期望总伤</span><span>128,430</span></div>
+                <div class="kv"><span>最高单段</span><span>61,220</span></div>
+                <div class="kv"><span>暴击期望</span><span>1.62×</span></div>
+                <div class="kv"><span>乘区链</span><span>v3.7</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 图鉴 -->
+        <section class="page" id="page-codex">
+          <div class="head">
+            <div><h1>实体图鉴</h1><div class="sub">实体 JSON 集　·　全部 CRUD 在此完成</div></div>
+            <div class="row"><button class="icon-btn" aria-label="新增实体">＋</button></div>
+          </div>
+          <div class="codex">
+            <div class="entity-list">
+              <div class="side-title">实体</div>
+              <button class="entity-item active"><span class="nowrap">秧秧</span><small>角色</small></button>
+              <button class="entity-item"><span class="nowrap">漂泊者·湮灭</span><small>角色</small></button>
+              <button class="entity-item"><span class="nowrap">玄翎</span><small>武器</small></button>
+              <button class="entity-item"><span class="nowrap">光噪效应</span><small>声骸</small></button>
+              <button class="entity-item"><span class="nowrap">聚爆效应</span><small>声骸</small></button>
+              <button class="entity-item"><span class="nowrap">精英怪</span><small>怪物</small></button>
+            </div>
+            <div class="md">
+              <h4>秧秧 · 共鸣技能</h4>
+              <p>施放共鸣技能，造成 <span class="frag bound" title="已绑定倍率">20% 攻击</span> 的导电伤害；命中后为全队增加 <span class="frag bound" title="已绑定 Buff">共鸣技能伤害加成 15%</span>，持续 14 秒，可叠 3 层。</p>
+              <p>共鸣链 3：共鸣技能伤害 <span class="frag" title="可选中后绑定">提升 18%</span>。</p>
+              <p style="color:var(--muted);font-size:12px">高亮片段可选中后绑定倍率或 Buff；绿色表示已绑定，点击可回溯来源。</p>
+            </div>
+            <div class="preview">
+              <div class="pv-block">
+                <h4><span>Buff 预览</span><span class="tag">顶层</span></h4>
+                <div class="kv"><span>名称</span><span>契约效果</span></div>
+                <div class="kv"><span>效果</span><span>增伤 +15%</span></div>
+                <div class="kv"><span>层数</span><span>0–3（当前 3）</span></div>
+                <div class="kv"><span>生效门槛</span><span>链 ≥ 3</span></div>
+                <div class="kv"><span>作用对象</span><span>通用</span></div>
+                <div class="kv"><span>来源</span><span>共鸣技能片段</span></div>
+              </div>
+              <div class="pv-block">
+                <h4><span>倍率预览</span><span class="tag">顶层</span></h4>
+                <div class="kv"><span>名称</span><span>共鸣技能</span></div>
+                <div class="kv"><span>倍率</span><span>20% 攻击</span></div>
+                <div class="kv"><span>基准</span><span>攻击</span></div>
+                <div class="kv"><span>公式</span><span>直伤</span></div>
+                <div class="kv"><span>归属</span><span>自身</span></div>
+                <div class="kv"><span>对应操作</span><span>共鸣技能</span></div>
+              </div>
+              <div class="row"><button class="pill" style="border:1px solid var(--line);background:#fff;padding:8px 16px;border-radius:var(--radius-pill)">绑定到工程</button></div>
+            </div>
+          </div>
+          <div class="foot-note">自定义实体走工程级统一管理，UI 待定；实体全部在图鉴 CRUD。</div>
+        </section>
+
+        <!-- 工坊 -->
+        <section class="page" id="page-workshop">
+          <div class="head">
+            <div><h1>椰果工坊</h1><div class="sub">上游处理　·　实体与 Buff 集管理</div></div>
+            <div class="row"><button class="icon-btn" aria-label="同步">↻</button></div>
+          </div>
+          <div class="workshop-grid">
+            <div class="card proj" style="border-radius:20px">
+              <h3 style="margin:0 0 12px;font-size:14px">上游接入 · nanoka</h3>
+              <div class="pipeline-step"><span class="step-idx">1</span><span class="nowrap"><span class="code">raw.name</span> <span class="arrow">→</span> <span class="code">entity.name</span></span></div>
+              <div class="pipeline-step"><span class="step-idx">2</span><span class="nowrap"><span class="code">raw.kind</span> <span class="arrow">→</span> <span class="code">entity.type</span></span></div>
+              <div class="pipeline-step"><span class="step-idx">3</span><span class="nowrap"><span class="code">raw.skill_text</span> <span class="arrow">→</span> <span class="code">entity.desc</span></span></div>
+              <div class="foot-note" style="margin-top:12px">上游与数据库只写接口，实现留空。</div>
+            </div>
+            <div class="card proj" style="border-radius:20px">
+              <h3 style="margin:0 0 12px;font-size:14px">Buff 集</h3>
+              <div class="kv"><span>实体类型</span><span>character / weapon / echo / set</span></div>
+              <div class="kv"><span>契约角色 · 联调效果</span><span>15% + 转模</span></div>
+              <div class="kv"><span>生效规则</span><span>链 / 阶 / 伤害名 / 面板</span></div>
+              <div class="kv"><span>作用域</span><span>team / effect_only</span></div>
+              <div class="row" style="margin-top:10px"><button class="pill" style="border:1px solid var(--line);background:#fff;padding:8px 16px;border-radius:var(--radius-pill)">编辑</button></div>
+            </div>
+            <div class="card proj" style="border-radius:20px">
+              <h3 style="margin:0 0 12px;font-size:14px">实体库</h3>
+              <div class="kv"><span>角色</span><span>2</span></div>
+              <div class="kv"><span>武器</span><span>1</span></div>
+              <div class="kv"><span>声骸</span><span>2</span></div>
+              <div class="kv"><span>怪物</span><span>1</span></div>
+              <div class="kv"><span>文案格式</span><span>Markdown</span></div>
+            </div>
+          </div>
+          <div class="foot-note">工坊与工具箱同仓，登录统一。工坊业务界面由总配置对象编排。</div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const nav = document.getElementById('nav');
+      const pages = document.querySelectorAll('.page');
+      function show(id) {
+        pages.forEach(p => p.classList.toggle('active', p.id === 'page-' + id));
+        nav.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.page === id));
+        window.scrollTo(0, 0);
+      }
+      nav.addEventListener('click', e => {
+        const btn = e.target.closest('.nav-item');
+        if (btn) show(btn.dataset.page);
+      });
+      document.addEventListener('click', e => {
+        const go = e.target.closest('[data-go]');
+        if (go) show(go.dataset.go);
+      });
+    </script>
+  </body>
+</html>
