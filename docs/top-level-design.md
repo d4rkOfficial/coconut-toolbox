@@ -35,7 +35,7 @@ interface TopBuff {
 | ------------ | --------------------------- | ----------------------------------------- |
 | `origin`     | 来源实体，用于分组与归属    | `BuffInstance.origin`                     |
 | `source`     | 回指 Markdown 原文的位置    | 新增；承接实体 `desc` 的溯源需求          |
-| `variables`  | 层数等可调量，UI 暴露给用户 | 从「N层」命名抽成显式字段                |
+| `variables`  | 层数等可调量，UI 暴露给用户 | 从「N层」命名抽成显式字段                 |
 | `effects`    | 游戏语言的效果声明          | `BuffInstance.zones` 的语义化重写         |
 | `conditions` | 生效门槛                    | `BuffInstance.rules` + 乘区级 `condition` |
 | `scope`      | 通用 / 全队 / 仅效应 / 指定 | `BuffInstance.scope` 四态                 |
