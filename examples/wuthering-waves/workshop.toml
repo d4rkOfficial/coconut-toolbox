@@ -96,6 +96,14 @@ id = "entity_table"
 props = ["bind", "columns"]
 
 [[components]]
+id = "buff_preview"
+props = ["bind"]
+
+[[components]]
+id = "multiplier_preview"
+props = ["bind"]
+
+[[components]]
 id = "pipeline_view"
 props = ["bind"]
 
@@ -113,16 +121,36 @@ region = "main"
 bind = "entities"
 props = { columns = ["name", "type", "id"] }
 
+# 图鉴详情：左 Markdown，右预览区
+[[screens]]
+id = "entity_detail"
+name = "实体详情"
+order = 2
+layout = "split"
+ratio = [0.5, 0.5]
+
 [[screens.components]]
 id = "raw"
 component = "markdown_editor"
-region = "sidebar"
+slot = "left"
 bind = "selection.entity.desc"
+
+[[screens.components]]
+id = "buff"
+component = "buff_preview"
+slot = "right"
+bind = "selection.entity.buff"
+
+[[screens.components]]
+id = "multiplier"
+component = "multiplier_preview"
+slot = "right"
+bind = "selection.entity.multiplier"
 
 [[screens]]
 id = "upstream"
 name = "上游处理"
-order = 2
+order = 3
 
 [[screens.components]]
 id = "pipeline"

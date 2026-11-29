@@ -19,6 +19,14 @@ id = "markdown_view"
 props = ["bind", "selectable", "source_binding"]
 
 [[components]]
+id = "buff_preview"
+props = ["bind"]
+
+[[components]]
+id = "multiplier_preview"
+props = ["bind"]
+
+[[components]]
 id = "timeline"
 props = ["bind", "zoom"]
 
@@ -37,6 +45,26 @@ props = ["items", "active"]
 [[components]]
 id = "icon_button"
 props = ["icon", "action"]
+
+# ---------------------------------------------------------------- layout 规则
+# 写死，长期不变。DSL 只引用 ID。
+
+[[layouts]]
+id = "column"
+description = "纵向堆叠"
+
+[[layouts]]
+id = "row"
+description = "横向排列"
+
+[[layouts]]
+id = "split"
+description = "左右分栏"
+default_ratio = [0.5, 0.5]
+
+[[layouts]]
+id = "grid"
+description = "网格"
 
 # ---------------------------------------------------------------- 实体类型
 

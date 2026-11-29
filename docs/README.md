@@ -9,6 +9,7 @@
 | [workflow.md](workflow.md)             | 拉表工作流、复杂度备注     |
 | [composite.md](composite.md)           | 复合体仓库、分支角色       |
 | [configuration.md](configuration.md)   | 总配置对象与 DSL           |
+| [components.md](components.md)         | 基础组件、layout、数据流   |
 | [ui.md](ui.md)                         | UI 架构与视觉规范          |
 | [deferred.md](deferred.md)             | 暂缓场景                   |
 | [open-questions.md](open-questions.md) | 待确认问题                 |
