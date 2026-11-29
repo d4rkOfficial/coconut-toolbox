@@ -12,3 +12,10 @@
 | [ui.md](ui.md)                         | UI 架构与视觉规范          |
 | [deferred.md](deferred.md)             | 暂缓场景                   |
 | [open-questions.md](open-questions.md) | 待确认问题                 |
+
+## 示例
+
+| 文件                                                       | 内容            |
+| ---------------------------------------------------------- | --------------- |
+| [toolbox.toml](../examples/wuthering-waves/toolbox.toml)   | 工具箱 DSL 示例 |
+| [workshop.toml](../examples/wuthering-waves/workshop.toml) | 工坊 DSL 示例   |

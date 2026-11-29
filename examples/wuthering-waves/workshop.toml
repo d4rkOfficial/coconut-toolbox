@@ -1,0 +1,138 @@
+# 工坊总配置对象 DSL — 鸣潮
+# 语法：TOML。编译产物由部署分支载入。
+# 上游接入与数据库实现只写接口。
+
+[meta]
+game = "wuwa"
+version = "0.1.0-demo"
+
+# ---------------------------------------------------------------- 数据库接口
+
+[database]
+adapter = "workshop.db.Interface"
+
+[database.collections]
+entities = { key = "id", index = ["type", "name"] }
+projects = { key = "id", index = ["owner", "updated_at"] }
+
+[[database.operations]]
+id = "entity.save"
+signature = "(Entity) -> void"
+
+[[database.operations]]
+id = "entity.get"
+signature = "(EntityId) -> Entity?"
+
+[[database.operations]]
+id = "project.save"
+signature = "(Project) -> void"
+
+[[database.operations]]
+id = "project.list"
+signature = "(Query) -> Project[]"
+
+# ---------------------------------------------------------------- API 接口
+
+[[api]]
+id = "entity.import"
+method = "POST"
+path = "/entities/import"
+request = "EntityJson"
+response = "ImportResult"
+
+[[api]]
+id = "entity.export"
+method = "GET"
+path = "/entities/{id}/export"
+request = "EntityQuery"
+response = "EntityJson"
+
+[[api]]
+id = "project.list"
+method = "GET"
+path = "/projects"
+request = "ProjectQuery"
+response = "Project[]"
+
+# ---------------------------------------------------------------- 上游接口与处理
+# pipeline 把上游原始数据映射为工具箱实体字段。
+
+[[upstreams]]
+id = "nanoka"
+adapter = "workshop.upstream.Interface"
+
+[[upstreams.pipeline]]
+id = "name"
+from = "raw.name"
+to = "entity.name"
+transform = "resolve_placeholder" # 占位名解析
+
+[[upstreams.pipeline]]
+id = "type"
+from = "raw.kind"
+to = "entity.type"
+transform = "map_type"
+
+[upstreams.pipeline.mapping]
+weapon = "wuwa:weapon"
+echo = "wuwa:echo"
+monster = "wuwa:monster"
+character = "wuwa:character"
+
+[[upstreams.pipeline]]
+id = "desc"
+from = "raw.skill_text"
+to = "entity.desc"
+transform = "to_markdown" # 统一转 Markdown
+
+# ---------------------------------------------------------------- 组件清单
+
+[[components]]
+id = "markdown_editor"
+props = ["bind", "source"]
+
+[[components]]
+id = "entity_table"
+props = ["bind", "columns"]
+
+[[components]]
+id = "pipeline_view"
+props = ["bind"]
+
+# ---------------------------------------------------------------- 工坊界面
+
+[[screens]]
+id = "entity_library"
+name = "实体图鉴"
+order = 1
+
+[[screens.components]]
+id = "list"
+component = "entity_table"
+region = "main"
+bind = "entities"
+props = { columns = ["name", "type", "id"] }
+
+[[screens.components]]
+id = "raw"
+component = "markdown_editor"
+region = "sidebar"
+bind = "selection.entity.desc"
+
+[[screens]]
+id = "upstream"
+name = "上游处理"
+order = 2
+
+[[screens.components]]
+id = "pipeline"
+component = "pipeline_view"
+region = "main"
+bind = "upstreams.nanoka.pipeline"
+
+# ---------------------------------------------------------------- 工程管理
+
+[management]
+entity_id = "wuwa:{type}:{slug}"
+project_import = "entity_json"
+project_export = "entity_json"

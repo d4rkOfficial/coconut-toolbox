@@ -1,0 +1,198 @@
+# 工具箱总配置对象 DSL — 鸣潮
+# 语法：TOML。编译产物由部署分支载入。
+# [待确认] 见 docs/open-questions.md。
+
+[meta]
+game = "wuwa"
+version = "0.1.0-demo"
+core_version = "v3_7"
+
+# ---------------------------------------------------------------- 组件库
+# 组件自建，禁止 TailwindCSS。这里只注册 ID 与可用属性。
+
+[[components]]
+id = "entity_picker"
+props = ["bind", "types", "mode"]
+
+[[components]]
+id = "markdown_view"
+props = ["bind", "selectable", "source_binding"]
+
+[[components]]
+id = "timeline"
+props = ["bind", "zoom"]
+
+[[components]]
+id = "buff_editor"
+props = ["bind", "kinds"]
+
+[[components]]
+id = "result_table"
+props = ["bind", "columns"]
+
+[[components]]
+id = "pill_tab"
+props = ["items", "active"]
+
+[[components]]
+id = "icon_button"
+props = ["icon", "action"]
+
+# ---------------------------------------------------------------- 实体类型
+
+[[entity_types]]
+id = "character"
+name = "角色"
+
+[[entity_types]]
+id = "weapon"
+name = "武器"
+
+[[entity_types]]
+id = "echo"
+name = "声骸"
+
+[[entity_types]]
+id = "monster"
+name = "怪物"
+
+# ---------------------------------------------------------------- 顶层表达
+# 实体 JSON 携带具体值，种类在此注册。
+
+[[buff_kinds]]
+id = "crit_rate"
+name = "暴击率"
+unit = "percent"
+interpreter = "wuwa.buff.crit_rate"
+
+[[buff_kinds]]
+id = "damage_bonus"
+name = "伤害加成"
+unit = "percent"
+interpreter = "wuwa.buff.damage_bonus"
+
+[[multiplier_kinds]]
+id = "damage"
+name = "伤害"
+result = "damage"
+interpreter = "wuwa.multiplier.damage"
+
+[[multiplier_kinds]]
+id = "heal"
+name = "治疗"
+result = "heal"
+interpreter = "wuwa.multiplier.heal" # [待确认 Q33] 扩展 Generaltable 还是复用乘区
+
+# ---------------------------------------------------------------- 解释器
+# [待确认 Q42] 解释器是否也由 DSL 描述。此处先按注册 ID 引用纯函数。
+
+[[interpreters]]
+id = "wuwa.buff.crit_rate"
+input = "top_level_buff"
+output = "core_layer"
+owner = "attack"
+
+[[interpreters]]
+id = "wuwa.multiplier.echo_skill"
+input = "top_level_multiplier"
+output = "core_layer"
+owner = "equipper" # 装备的倍率挂给装备者
+
+[[interpreters]]
+id = "wuwa.multiplier.monster"
+input = "top_level_multiplier"
+output = "core_layer"
+owner = "field_character" # [待确认] 怪物倍率挂场上角色还是自己
+
+# ---------------------------------------------------------------- coconut-core
+
+[coconut_core]
+version = "v3_7"
+order = ["base", "additive", "crit", "bonus", "defense", "resistance", "tune"]
+
+# ---------------------------------------------------------------- 拉表阶段
+
+[[stages]]
+id = "create"
+name = "创建工程"
+order = 1
+
+[[stages.components]]
+id = "entry"
+component = "pill_tab"
+region = "main"
+props = { items = ["create_blank", "import_json", "workshop_download"], active = "create_blank" }
+
+[[stages]]
+id = "setup"
+name = "配置实体"
+order = 2
+
+[[stages.components]]
+id = "pool"
+component = "entity_picker"
+region = "main"
+bind = "project.entities"
+props = { types = ["character", "weapon", "echo", "monster"], mode = "multi" }
+
+[[stages.components]]
+id = "desc"
+component = "markdown_view"
+region = "sidebar"
+bind = "selection.entity.desc"
+props = { selectable = true, source_binding = "selection.entity.buff" }
+
+[[stages]]
+id = "axis"
+name = "排轴"
+order = 3
+
+[[stages.components]]
+id = "timeline"
+component = "timeline"
+region = "main"
+bind = "project.axis"
+props = { zoom = "fit" }
+
+[[stages]]
+id = "buff"
+name = "挂 Buff"
+order = 4
+
+[[stages.components]]
+id = "editor"
+component = "buff_editor"
+region = "sidebar"
+bind = "selection.multiplier.buffs"
+props = { kinds = ["crit_rate", "damage_bonus"] }
+
+[[stages]]
+id = "verify"
+name = "校对"
+order = 5
+
+[[stages.components]]
+id = "trace"
+component = "markdown_view"
+region = "sidebar"
+bind = "selection.multiplier.source"
+props = { selectable = false }
+
+[[stages.components]]
+id = "breakdown"
+component = "result_table"
+region = "main"
+bind = "calculation.rows"
+props = { columns = ["multiplier", "layer", "buff", "value"] }
+
+[[stages]]
+id = "analysis"
+name = "分析"
+order = 6
+
+[[stages.components]]
+id = "summary"
+component = "result_table"
+region = "main"
+bind = "analysis.summary"
+props = { columns = ["entity", "total", "share"] }
