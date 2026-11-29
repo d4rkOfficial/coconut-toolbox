@@ -22,6 +22,8 @@
 
 其它模块按同类方式组织：`src/<能力>` + `src/config/<能力>/<游戏>/<来源>`。
 
+上游接入与数据库实现只写接口。仓库形态与分支角色见 [composite.md](composite.md)，总配置对象与 DSL 见 [configuration.md](configuration.md)。
+
 ## 注册方式
 
 业务以配置对象注册，不写死在逻辑代码与静态 UI 组织里。新增游戏或上游时新增配置，不改计算与 UI 骨架。
