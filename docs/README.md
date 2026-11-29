@@ -1,11 +1,12 @@
 # 文档索引
 
-| 文档                                   | 内容                   |
-| -------------------------------------- | ---------------------- |
-| [vision.md](vision.md)                 | 目标、边界、推进方式   |
-| [tech.md](tech.md)                     | 技术约束、目录组织     |
-| [model.md](model.md)                   | 领域模型、配置驱动     |
-| [workflow.md](workflow.md)             | 拉表工作流、复杂度备注 |
-| [ui.md](ui.md)                         | UI 架构与视觉规范      |
-| [deferred.md](deferred.md)             | 暂缓场景               |
-| [open-questions.md](open-questions.md) | 待确认问题             |
+| 文档                                   | 内容                       |
+| -------------------------------------- | -------------------------- |
+| [vision.md](vision.md)                 | 目标、边界、推进方式       |
+| [tech.md](tech.md)                     | 技术约束、目录组织         |
+| [model.md](model.md)                   | 领域模型、配置驱动         |
+| [entity.md](entity.md)                 | 通用实体、顶层表达、解释器 |
+| [workflow.md](workflow.md)             | 拉表工作流、复杂度备注     |
+| [ui.md](ui.md)                         | UI 架构与视觉规范          |
+| [deferred.md](deferred.md)             | 暂缓场景                   |
+| [open-questions.md](open-questions.md) | 待确认问题                 |
